@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معارف الثقافات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f3;--card:#fff;--ink:#14282f;--accent:#0f6e73}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1c22;--card:#172b33;--ink:#e6eeef;--accent:#5fc4c0}}
+body{margin:0 auto;max-width:640px;padding:16px;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,sans-serif}
+a.row,.item{display:block;background:var(--card);border-radius:12px;padding:14px;margin:10px 0;color:inherit;text-decoration:none}
+a.row{border-inline-start:6px solid var(--accent);font-size:1.2rem}
+a,button{color:var(--accent)}
+button{font:inherit;background:var(--card);border:2px solid var(--accent);border-radius:10px;padding:6px 14px}
+img,video,audio{width:100%;border-radius:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+const app = document.getElementById('app');
+const MEDIA = 'media-v1';
+
+async function localUrl(url) {
+  try {
+    const hit = await (await caches.open(MEDIA)).match(url);
+    if (hit) return URL.createObjectURL(await hit.blob());
+  } catch (e) {}
+  return url;
+}
+
+async function render() {
+  const s = SECTIONS.find(x => x.id === location.hash.slice(1));
+  if (!s) {
+    app.innerHTML = '<h1>معارف الثقافات</h1><input id="q" type="search" placeholder="ابحث عن قسم" aria-label="ابحث عن قسم" style="width:100%;box-sizing:border-box;font:inherit;padding:8px"><div id="list"></div>';
+    const q = document.getElementById('q');
+    q.oninput = () => document.getElementById('list').innerHTML = SECTIONS
+      .filter(x => (x.title + x.text).includes(q.value.trim()))
+      .map(x => `<a class="row" href="#${x.id}">${x.title}</a>`).join('') || '<p>ماكو نتائج</p>';
+    q.oninput();
+    return;
+  }
+  app.innerHTML = `<a href="#">رجوع للأقسام</a><h1>${s.title}</h1><p>${s.text}</p>
+    <button id="dl">نزّل القسم</button> <span id="msg" role="status"></span>`;
+  for (const item of s.items) {
+    const box = document.createElement('div');
+    box.className = 'item';
+    box.innerHTML = `<strong>${item.title}</strong>`;
+    app.append(box);
+    if (!item.url) { box.append(' (لم يُضف الملف بعد)'); continue; }
+    const el = document.createElement(item.type);   // img | video | audio
+    if (item.type !== 'img') el.controls = true;
+    if (item.type === 'audio') el.loop = true;
+    el.alt = item.title;
+    box.append(el);
+    el.src = await localUrl(item.url);
+  }
+  document.getElementById('dl').onclick = async () => {
+    const msg = document.getElementById('msg');
+    const urls = s.items.map(i => i.url).filter(Boolean);
+    if (!urls.length) { msg.textContent = 'لا توجد ملفات للتنزيل'; return; }
+    msg.textContent = 'جاري التنزيل…';
+    try {
+      await (await caches.open(MEDIA)).addAll(urls);
+      msg.textContent = 'تم التنزيل';
+    } catch (e) {
+      msg.textContent = 'فشل التنزيل، تأكد من الإنترنت ورابط الملف';
+    }
+  };
+}
+
+async function loadRemote() {
+  if (!CONFIG.url) return;
+  try {
+    const r = await fetch(CONFIG.url + '/rest/v1/sections?select=id,title,text,items(type,title,url)&order=sort&items.order=id',
+      { headers: { apikey: CONFIG.key } });
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json();
+    if (rows.length) {
+      SECTIONS = rows;
+      localStorage.setItem('sections', JSON.stringify(rows));
+      render();
+    }
+  } catch (e) { console.warn('تعذر جلب البيانات', e); }
+}
+
+try { SECTIONS = JSON.parse(localStorage.getItem('sections')) || SECTIONS; } catch (e) {}
+addEventListener('hashchange', render);
+render();
+loadRemote();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
