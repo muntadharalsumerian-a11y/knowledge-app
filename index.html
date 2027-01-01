@@ -3,37 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6e73">
+<meta name="theme-color" content="#F5F2EB">
 <title>معارف الثقافات</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#eef3f3;--card:#fff;--ink:#13272d;--soft:#55696f;--accent:#0f6e73}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1a20;--card:#162a32;--ink:#e7eff0;--soft:#9db1b6;--accent:#63c7c2}}
+:root{color-scheme:light;--bg:#F5F2EB;--card:#ECE7DC;--a:#175952;--b:#2A7B73;--grad:linear-gradient(135deg,#175952,#2A7B73);--gold:#C9A45C;--ink:#1E2423;--soft:#5E6865;--btn:#FBF6EA;--title:#175952}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0E1615;--card:#162321;--ink:#F5F2EB;--soft:#9AA6A3;--title:#F5F2EB}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:640px;padding:16px 16px calc(32px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,sans-serif}
-h1{margin:8px 0;font-size:1.7rem}
-p{color:var(--soft);margin:4px 0 12px}
-a{color:var(--accent)}
-input{width:100%;font:inherit;padding:10px 16px;border:1px solid var(--accent);border-radius:24px;background:var(--card);color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.tile{background:var(--card);color:var(--ink);text-decoration:none;border-radius:18px;padding:16px;border-top:5px solid var(--accent)}
-.tile b{display:block;font-size:1.1rem}
-.tile small{color:var(--soft)}
-.item{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
-button{font:inherit;border:0;border-radius:24px;padding:8px 20px;background:var(--accent);color:var(--bg)}
-img,video,audio{display:block;width:100%;border-radius:10px;margin-top:8px}
+body{margin:0 auto;max-width:640px;padding:0 16px calc(96px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid #c9a45c44}
+header b{font-size:1.25rem;font-weight:800;color:var(--title)}
+header svg{width:46px;height:46px}
+#theme{justify-self:end;border:0;border-radius:24px;padding:6px 16px;background:var(--gold);color:#2b2208;font:700 .9rem Tajawal,system-ui,sans-serif}
+h2{font-size:1.3rem;font-weight:800;margin:22px 0 10px}
+.row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 -16px;padding:12px 16px;scroll-padding:16px}
+.hero{position:relative;flex:0 0 88%;scroll-snap-align:start;border-radius:24px;padding:22px 16px 16px;color:#fff;background:repeating-radial-gradient(circle at 0 100%,#0000 0 22px,#ffffff0d 22px 23px),var(--grad);box-shadow:0 8px 18px #17595240}
+.tag{position:absolute;top:-11px;right:18px;background:var(--gold);color:#2b2208;border-radius:20px;padding:0 14px;font-size:.85rem;font-weight:700}
+.hero h3{margin:0;font-size:1.5rem;max-width:68%}
+.hero p{margin:4px 0;max-width:68%;min-height:3.4em;opacity:.85}
+.hero>svg{position:absolute;left:8px;top:18px;width:28%}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.facts span{background:#ffffff1c;border-radius:12px;padding:6px 10px;font-size:.9rem}
+.go{display:flex;justify-content:space-between;align-items:center;background:var(--btn);color:#175952;border-radius:30px;padding:8px 8px 8px 20px;font-weight:800}
+.go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-style:normal}
+.chip{flex:none;border:1px solid var(--gold);border-radius:24px;background:var(--card);color:var(--ink);padding:6px 20px;font:500 1rem Tajawal,system-ui,sans-serif}
+.chip[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 3px 10px #2A7B7366}
+.line{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #c9a45c44}
+.thumb{flex:0 0 92px;height:92px;border-radius:18px;background:radial-gradient(circle at 50% 30%,#e8cf93,#2A7B73 45%,#175952);display:grid;place-items:center;object-fit:cover}
+.thumb svg{width:70%}
+.line b{font-size:1.1rem}
+.line small{display:block;color:var(--soft)}
+.line em{color:var(--b);font-style:normal;letter-spacing:3px}
+input{width:100%;margin-top:16px;font:inherit;padding:11px 18px;border:1px solid var(--gold);border-radius:28px;background:var(--card);color:var(--ink)}
+.item{background:var(--card);border-radius:18px;padding:14px;margin:12px 0}
+.item img,.item video,.item audio{display:block;width:100%;border-radius:12px;margin-top:8px}
+#dl{border:0;border-radius:24px;padding:8px 22px;background:var(--grad);color:#fff;font:inherit}
+nav{position:fixed;z-index:3;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid #c9a45c44;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;max-width:160px;text-align:center;padding:6px 0;font-size:.85rem;color:var(--soft);border-top:3px solid transparent}
+nav a svg{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav a[aria-current]{color:var(--b);border-color:var(--b);font-weight:700}
 </style>
 </head>
 <body>
+<header><b>معارف الثقافات</b>
+<svg viewBox="0 0 48 48" fill="#2A7B73" stroke="#C9A45C" aria-hidden="true"><path d="M24 7c8 9 8 20 0 30C16 27 16 16 24 7Z"/><path d="M6 18c12 0 18 8 18 19C12 37 6 29 6 18ZM42 18c-12 0-18 8-18 19 12 0 18-8 18-19Z" fill-opacity=".7"/></svg>
+<button id="theme"></button></header>
 <main id="app"></main>
+<nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script>
 const app = document.getElementById('app');
 const MEDIA = 'media-v1';
 const children = id => SECTIONS.filter(s => (s.parent || '') === id);
-const tiles = list => list.map(s => `<a class="tile" href="#${s.id}"><b>${s.title}</b><small>${s.text}</small></a>`).join('');
+const figure = `<svg viewBox="0 0 100 120" aria-hidden="true"><g fill="none" stroke="#e8cf93" stroke-width="2"><circle cx="50" cy="20" r="11"/><path d="M38 38Q50 30 62 38L68 78L88 100Q50 118 12 100L32 78Z M38 40L20 86M62 40L80 86"/></g>${['#b58cff','#6f8cff','#55cfff','#6fe08a','#ffe066','#ffa64d','#ff6b6b'].map((c,i)=>`<circle cx="50" cy="${14+i*13}" r="3.5" fill="${c}"/>`).join('')}</svg>`;
+// الصورة اختيارية: أضف image:'رابط' لأي قسم في data.js
+const thumb = s => s.image ? `<img class="thumb" src="${s.image}" alt="">` : `<span class="thumb">${figure}</span>`;
+const lines = list => list.map(s => {
+  const n = (s.items || []).length + children(s.id).length;
+  return `<a class="line" href="#${s.id}">${thumb(s)}<span><b>${s.title}</b><small>${s.text}</small><em>${n ? '≋'.repeat(Math.min(n,3)) : ''}</em></span></a>`;
+}).join('') || '<p>ماكو نتائج</p>';
+
+const ICONS = {
+  '': ['الرئيسية','M3 11 12 4l9 7v9H3z'],
+  explore: ['اكتشف','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm4 5-2 6-6 2 2-6z'],
+  search: ['البحث','M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm5 11 5 5'],
+  about: ['حول','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 8v5m0-9v1']
+};
+function nav(page) {
+  const on = page in ICONS ? page : 'explore';
+  document.getElementById('nav').innerHTML = Object.entries(ICONS).map(([k,[t,d]]) =>
+    `<a href="#${k}" ${k === on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</a>`).join('');
+}
+
+const chipList = () => [['all','الكل'], ...children('').map(s => [s.id, s.title])];
+let active = 'all';
+function explore() {
+  const subs = active === 'all' ? SECTIONS.filter(s => s.parent) : [...children(active)];
+  const own = SECTIONS.find(s => s.id === active);
+  if (own && (own.items || []).length) subs.unshift(own);
+  document.getElementById('list').innerHTML = lines(subs);
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === active));
+}
+function listBlock() {
+  return `<h2>استكشف المواضيع</h2><div class="row">${chipList().map(([id,t]) => `<button class="chip" data-id="${id}">${t}</button>`).join('')}</div><div id="list"></div>`;
+}
+function wireChips() {
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { active = c.dataset.id; explore(); });
+  explore();
+}
+function home() {
+  app.innerHTML = `<h2>الأقسام</h2><div class="row">${children('').map(s => `<a class="hero" href="#${s.id}">
+    <span class="tag">قسم</span>${figure}<h3>${s.title}</h3><p>${s.text}</p>
+    <div class="facts"><span>المواضيع: ${children(s.id).length}</span><span>المواد: ${(s.items || []).length + children(s.id).reduce((n,c) => n + (c.items || []).length, 0)}</span><span>مجاني</span><span>بدون حساب</span></div>
+    <span class="go">افتح القسم<i>←</i></span></a>`).join('')}</div>` + listBlock();
+  wireChips();
+}
 
 async function localUrl(url) {
   try {
@@ -43,25 +112,28 @@ async function localUrl(url) {
   return url;
 }
 
-function home() {
-  app.innerHTML = `<h1>معارف الثقافات</h1><p>اختر ثقافة أو ابحث عن موضوع</p>
-    <input id="q" type="search" placeholder="ابحث…" aria-label="بحث"><div class="grid" id="list"></div>`;
-  const q = document.getElementById('q');
-  q.oninput = () => {
-    const word = q.value.trim();
-    const found = word ? SECTIONS.filter(s => (s.title + s.text).includes(word)) : children('');
-    document.getElementById('list').innerHTML = tiles(found) || '<p>ماكو نتائج</p>';
-  };
-  q.oninput();
-}
-
 async function render() {
   scrollTo(0, 0);
-  const s = SECTIONS.find(x => x.id === location.hash.slice(1));
+  const page = location.hash.slice(1);
+  nav(page);
+  if (page === 'explore') { app.innerHTML = listBlock(); return wireChips(); }
+  if (page === 'about') { app.innerHTML = '<h2>حول التطبيق</h2><p>كتاب معلومات عن ثقافات متعددة. مجاني وبدون حسابات.</p>'; return; }
+  if (page === 'search') {
+    app.innerHTML = '<input id="q" type="search" placeholder="ابحث…" aria-label="بحث"><div id="list"></div>';
+    const q = document.getElementById('q');
+    q.oninput = () => {
+      const word = q.value.trim();
+      document.getElementById('list').innerHTML = lines(SECTIONS.filter(s => (s.title + s.text).includes(word)));
+    };
+    q.oninput();
+    return q.focus();
+  }
+  const s = SECTIONS.find(x => x.id === page);
   if (!s) return home();
   const items = s.items || [];
-  app.innerHTML = `<a href="#${s.parent || ''}">→ رجوع</a><h1>${s.title}</h1><p>${s.text}</p>
-    <div class="grid">${tiles(children(s.id))}</div>` +
+  const subs = children(s.id);
+  app.innerHTML = `<p><a href="#${s.parent || ''}">→ رجوع</a></p><h2>${s.title}</h2><p>${s.text}</p>` +
+    (subs.length ? lines(subs) : '') +
     (items.some(i => i.url) ? '<button id="dl">نزّل القسم</button> <span id="msg" role="status"></span>' : '');
   const button = document.getElementById('dl');
   if (button) button.onclick = async () => {
@@ -72,12 +144,15 @@ async function render() {
       msg.textContent = 'تم التنزيل';
     } catch (e) { msg.textContent = 'فشل التنزيل، تأكد من الإنترنت'; }
   };
-  for (const item of items) {
+  const boxes = items.map(item => {
     const box = document.createElement('div');
     box.className = 'item';
-    box.innerHTML = `<b>${item.title}</b>`;
+    box.innerHTML = `<b>${item.title}</b>` + (item.url ? '' : '<br><small>الملف قريباً</small>');
     app.append(box);
-    if (!item.url) { box.insertAdjacentHTML('beforeend', '<p>الملف قريباً</p>'); continue; }
+    return [box, item];
+  });
+  for (const [box, item] of boxes) {
+    if (!item.url) continue;
     const el = document.createElement(item.type);
     if (item.type === 'img') el.alt = item.title; else el.controls = true;
     if (item.type === 'audio') el.loop = true;
@@ -85,6 +160,17 @@ async function render() {
     el.src = await localUrl(item.url);
   }
 }
+
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.getElementById('theme').textContent = t === 'dark' ? 'نهاري' : 'ليلي';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0E1615' : '#F5F2EB';
+  try { localStorage.setItem('theme', t); } catch (e) {}
+}
+let saved = 'light';
+try { saved = localStorage.getItem('theme') || saved; } catch (e) {}
+setTheme(saved);
+document.getElementById('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 
 async function loadRemote() {
   if (!CONFIG.url) return;
