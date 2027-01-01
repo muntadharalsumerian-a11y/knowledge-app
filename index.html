@@ -53,9 +53,18 @@ nav svg{display:block;margin:auto;width:26px;height:26px;fill:none;stroke:curren
 .dial{--p:100%;width:200px;height:200px;margin:16px auto;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;font-weight:800;background:radial-gradient(closest-side,var(--bg) 90%,#0000 91%),conic-gradient(var(--primary) var(--p),var(--line) 0)}
 .play ul{text-align:start;background:var(--card);border-radius:18px;padding:14px 34px}
 .ctl{display:flex;gap:10px}.nx{flex:none;margin-top:10px;border:1px solid var(--line);border-radius:18px;padding:0 18px;background:var(--card);color:var(--ink)}
+.zbanner{display:flex;align-items:center;justify-content:space-between;margin:0 16px 22px;padding:18px 20px;border-radius:24px;background:var(--hero);color:#fff;box-shadow:0 14px 24px -16px #175952}
+.zbanner b{display:block;font-size:1.3rem}.zbanner small{opacity:.8}.zbanner span:last-child{font-size:2.4rem;color:var(--soft)}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:8px 16px}
+.sign{display:grid;place-items:center;gap:4px;padding:16px 4px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-weight:800;box-shadow:0 5px 0 var(--line)}
+.sign:active{translate:0 4px;box-shadow:none}
+.sym{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--hero);color:var(--soft);font-size:1.9rem}
+.sym.big{width:130px;height:130px;font-size:4.2rem;margin:16px auto}
+.about{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 </style></head><body>
 <header><div>جلسات الطاقة</div><span id="logo"></span><button class="gold" id="mode">ليلي</button></header>
 <main id="app"></main><nav id="nav"></nav>
+<script src="data.js"></script>
 <script>
 const DATA={"categories":[{"id":"breath","label":"التنفس","image":""},{"id":"freq","label":"الترددات","image":""},{"id":"meditate","label":"التأمل","image":""},{"id":"chakras","label":"الشاكرات","image":""},{"id":"aura","label":"الهالة","image":""}],"challenges":[{"id":"balance","badge":"مخصصة لك","title":"توازن الطاقة الشامل","days":21,"image":"","stats":[{"icon":"time","value":"7 - 22 دقائق","label":"الوقت اليومي"},{"icon":"level","value":"مبتدئ","label":"المستوى"},{"icon":"target","value":"الهالة الكاملة","label":"المجال"},{"icon":"tools","value":"بدون أدوات","label":"الأدوات"}],"plan":["breath-beginner","meditate-presence","freq-calm","chakra-root","aura-cleanse","breath-box","meditate-light"]},{"id":"lower-chakras","badge":"28 يوماً","title":"تمرين الشاكرات السفلية","days":28,"image":"","stats":[{"icon":"time","value":"13 - 22 دقائق","label":"الوقت اليومي"},{"icon":"level","value":"متوسط","label":"المستوى"},{"icon":"target","value":"الشاكرات السفلية","label":"المجال"},{"icon":"tools","value":"بدون أدوات","label":"الأدوات"}],"plan":["chakra-root","breath-beginner","freq-intermediate","chakra-seven"]}],"sessions":[{"id":"breath-beginner","title":"تنفس مبتدئ","category":"breath","level":1,"summary":"تمارين تنفس هادئة لتصفية الذهن وتهدئة الجسد.","exercises":[{"name":"الاستقرار","seconds":120,"steps":["اجلس بظهر مستقيم وأرخِ كتفيك.","أغمض عينيك وراقب تنفسك كما هو."]},{"name":"تنفس البطن","seconds":240,"steps":["ضع يدك على بطنك.","استنشق من الأنف حتى يرتفع البطن، ثم ازفر ببطء من الفم."]},{"name":"تنفس 4-4","seconds":240,"steps":["استنشق لأربع عدّات.","ازفر لأربع عدّات، وحافظ على إيقاع ثابت."]},{"name":"زفير طويل","seconds":180,"steps":["استنشق لأربع عدّات.","ازفر لست عدّات وأرخِ فكّك مع كل زفير."]},{"name":"سكون","seconds":60,"steps":["اترك تنفسك يعود إلى طبيعته.","لاحظ الهدوء في جسدك قبل فتح عينيك."]}]},{"id":"breath-box","title":"التنفس المربع","category":"breath","level":2,"summary":"إيقاع متوازن من أربع مراحل لتركيز أعمق.","exercises":[{"name":"تهيئة","seconds":120,"steps":["تنفس بعمق ثلاث مرات.","أرخِ جبينك ويديك."]},{"name":"المربع 4","seconds":300,"steps":["استنشق 4، احبس 4.","ازفر 4، احبس 4، ثم كرّر."]},{"name":"المربع 5","seconds":300,"steps":["زد كل مرحلة إلى خمس عدّات.","إن شعرت بتوتر عد إلى أربع."]},{"name":"تنفس حر","seconds":120,"steps":["تنفس دون عدّ.","راقب أثر التمرين على نبضك."]}]},{"id":"freq-intermediate","title":"ترددات متوسطة","category":"freq","level":2,"summary":"همهمة صوتية واهتزازات تملأ الصدر بالدفء.","exercises":[{"name":"إصغاء","seconds":180,"steps":["اجلس في مكان هادئ.","أصغِ لأبعد صوت تسمعه ثم لأقربه."]},{"name":"همهمة منخفضة","seconds":300,"steps":["استنشق بعمق.","ازفر بهمهمة منخفضة «مممم» واشعر بها في صدرك."]},{"name":"صوت «أوم»","seconds":360,"steps":["انطق «أوم» ببطء مع الزفير.","دع الاهتزاز يصعد من الصدر إلى الرأس."]},{"name":"همهمة مرتفعة","seconds":300,"steps":["ارفع النغمة قليلاً.","ركّز على الاهتزاز بين الحاجبين."]},{"name":"صمت","seconds":180,"steps":["توقف عن الصوت.","استشعر الصدى الباقي في جسدك."]}]},{"id":"freq-calm","title":"ترددات الهدوء","category":"freq","level":1,"summary":"جلسة قصيرة بالهمهمة لتهدئة الأعصاب.","exercises":[{"name":"تنفس هادئ","seconds":120,"steps":["تنفس من الأنف ببطء.","أرخِ لسانك وفكّك."]},{"name":"همهمة النحلة","seconds":240,"steps":["أغلق شفتيك بلطف.","ازفر بهمهمة متواصلة حتى نهاية النفس."]},{"name":"راحة","seconds":120,"steps":["اجلس في صمت.","لاحظ الدفء حول وجهك وصدرك."]}]},{"id":"meditate-presence","title":"تأمل الحضور","category":"meditate","level":1,"summary":"عودة لطيفة إلى اللحظة الحالية.","exercises":[{"name":"مسح الجسد","seconds":240,"steps":["انتقل بانتباهك من القدمين إلى الرأس.","أرخِ كل منطقة تمر بها."]},{"name":"مراقبة النفس","seconds":300,"steps":["ركّز على دخول الهواء وخروجه.","حين يشرد ذهنك أعده بلطف."]},{"name":"مراقبة الأفكار","seconds":240,"steps":["دع الأفكار تمر كالغيوم.","لا تتبعها ولا تقاومها."]},{"name":"امتنان","seconds":120,"steps":["استحضر شيئاً واحداً تشعر بالامتنان له.","ابتسم ابتسامة خفيفة."]}]},{"id":"meditate-light","title":"تأمل النور","category":"meditate","level":2,"summary":"تخيّل نوراً ذهبياً يملأ جسدك بالسكينة.","exercises":[{"name":"استرخاء","seconds":180,"steps":["تنفس بعمق وأرخِ كتفيك.","أغمض عينيك."]},{"name":"نور القلب","seconds":360,"steps":["تخيّل نوراً ذهبياً في وسط صدرك.","مع كل شهيق يتسع النور قليلاً."]},{"name":"انتشار النور","seconds":360,"steps":["دع النور يملأ ذراعيك وساقيك ورأسك.","اشعر بالدفء في كل خلية."]},{"name":"عودة","seconds":120,"steps":["حرّك أصابعك برفق.","افتح عينيك ببطء."]}]},{"id":"chakra-root","title":"شاكرا الجذر","category":"chakras","level":1,"summary":"ثبات واتصال بالأرض عبر قاعدة العمود الفقري.","exercises":[{"name":"تجذّر","seconds":180,"steps":["اجلس واشعر بوزنك على الأرض.","تخيّل جذوراً تمتد منك إلى الأسفل."]},{"name":"تنفس أحمر","seconds":300,"steps":["ركّز على قاعدة العمود الفقري.","تخيّل ضوءاً أحمر دافئاً يتوهج مع كل شهيق."]},{"name":"توكيد","seconds":180,"steps":["ردّد في داخلك: «أنا آمن وثابت».","تنفس ببطء بين كل تكرار."]},{"name":"سكون","seconds":120,"steps":["اترك الصورة تتلاشى.","ابقَ مع الإحساس بالثبات."]}]},{"id":"chakra-seven","title":"رحلة الشاكرات السبع","category":"chakras","level":3,"summary":"صعود تدريجي من الجذر إلى التاج.","exercises":[{"name":"الجذر والعجز","seconds":300,"steps":["ابدأ بضوء أحمر عند القاعدة.","انتقل إلى ضوء برتقالي أسفل البطن."]},{"name":"الضفيرة والقلب","seconds":300,"steps":["ضوء أصفر فوق السرّة.","ثم ضوء أخضر في وسط الصدر."]},{"name":"الحلق والعين الثالثة","seconds":300,"steps":["ضوء أزرق عند الحلق.","ثم ضوء نيلي بين الحاجبين."]},{"name":"التاج","seconds":240,"steps":["ضوء بنفسجي أعلى الرأس.","تخيّل الألوان السبعة متصلة بخيط من نور."]},{"name":"توازن","seconds":180,"steps":["تنفس بهدوء.","اشعر بالانسجام على طول العمود الفقري."]}]},{"id":"aura-cleanse","title":"تنقية الهالة","category":"aura","level":1,"summary":"تخيّل يزيل ثقل اليوم من حولك.","exercises":[{"name":"استشعار","seconds":180,"steps":["افرك كفّيك ثم أبعدهما قليلاً.","اشعر بالدفء بينهما."]},{"name":"مطر النور","seconds":300,"steps":["تخيّل مطراً من نور ينزل من أعلى رأسك.","يغسل كل ثقل ويأخذه إلى الأرض."]},{"name":"إغلاق","seconds":120,"steps":["تخيّل هالتك صافية ومضيئة.","خذ نفساً عميقاً واشكر نفسك."]}]},{"id":"aura-shield","title":"درع الهالة","category":"aura","level":2,"summary":"بناء مجال هادئ يحيط بك طوال اليوم.","exercises":[{"name":"تمركز","seconds":180,"steps":["ركّز على وسط صدرك.","تنفس ببطء وثبات."]},{"name":"توسيع الهالة","seconds":300,"steps":["تخيّل نوراً يخرج من قلبك.","يتسع حتى يحيط بجسدك كالبيضة."]},{"name":"تثبيت الدرع","seconds":300,"steps":["تخيّل حافة النور ذهبية ومتينة.","ردّد: «طاقتي هادئة ومحمية»."]},{"name":"عودة","seconds":120,"steps":["حرّك كتفيك برفق.","افتح عينيك مع ابتسامة."]}]}]};
 const {categories,challenges,sessions}=DATA;
@@ -66,6 +75,10 @@ const art=f=>`<span class="art"><img src="${IMG[f]}" alt=""></span>`;
 const get=id=>sessions.find(s=>s.id===id);
 const mins=s=>s.exercises.length*DUR/60;
 const row=s=>`<a class="line" href="#s/${s.id}">${art(s.category+'.jpg')}<span><b>${s.title}</b><small>${mins(s)} دقيقة • ${s.exercises.length} تمارين</small><i>${'≋'.repeat(s.level)}<s>${'≋'.repeat(3-s.level)}</s></i></span></a>`;
+const SIGNS=[['aries','الحمل','♈'],['taurus','الثور','♉'],['gemini','الجوزاء','♊'],['cancer','السرطان','♋'],['leo','الأسد','♌'],['virgo','العذراء','♍'],['libra','الميزان','♎'],['scorpio','العقرب','♏'],['sagittarius','القوس','♐'],['capricorn','الجدي','♑'],['aquarius','الدلو','♒'],['pisces','الحوت','♓']];
+const sym=(x,c='')=>`<span class="sym ${c}" aria-hidden="true">${x}\uFE0E</span>`;
+const safe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const daily=c=>{const m=c.plan.map(id=>mins(get(id))),a=Math.min(...m),b=Math.max(...m);return (a===b?a:a+' - '+b)+' دقائق'};
 let cat='breath',done=[];
 try{done=JSON.parse(localStorage.getItem('done'))||[]}catch(e){}
 
@@ -73,6 +86,10 @@ const DUR=60;let tick,ac;
 function ring(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
  [[880,0],[1175,.18]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.9)})}catch(e){}}
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+let lock;
+async function awake(){try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen');if(!document.getElementById('dial'))sleep()}catch(e){}}
+function sleep(){if(lock)lock.release().catch(()=>{});lock=null}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('dial'))awake()});
 function intro(s){
  app.innerHTML=`<div class="pad"><a href="#">‹ جلساتي</a><img class="cover" src="${IMG[s.category+'.jpg']}" alt=""><h2 class="t">${s.title}</h2><p>${s.summary}</p>${s.exercises.map((e,i)=>`<div class="ex"><b>${i+1}</b><span>${e.name}</span><small>${clock(DUR)}</small></div>`).join('')}<button class="go" id="start">▶ ابدأ الجلسة</button></div>`;
  document.getElementById('start').onclick=()=>{ring();play(s,0)}}
@@ -82,26 +99,35 @@ function play(s,i){
  const e=s.exercises[i];let left=DUR*1000,end=Date.now()+left,on=true;
  app.innerHTML=`<div class="pad play"><a href="#">‹ جلساتي</a><p>التمرين ${i+1} من ${s.exercises.length}</p><div class="bars">${s.exercises.map((x,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><h2 class="t">${e.name}</h2><div class="dial" id="dial"><span id="time">${clock(DUR)}</span></div><ul>${e.steps.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ctl"><button class="go" id="pause">❚❚ إيقاف مؤقت</button><button class="nx" id="next">التالي ⏭</button></div></div>`;
  const $=x=>document.getElementById(x);
+ awake();
  const step=()=>{const ms=Math.max(0,end-Date.now());$('time').textContent=clock(Math.ceil(ms/1000));$('dial').style.setProperty('--p',(ms/(DUR*10))+'%');if(!ms){ring();play(s,i+1)}};
  tick=setInterval(step,250);step();
  $('next').onclick=()=>{ring();play(s,i+1)};
  $('pause').onclick=()=>{if(on){left=end-Date.now();clearInterval(tick)}else{end=Date.now()+left;tick=setInterval(step,250)}on=!on;$('pause').textContent=on?'❚❚ إيقاف مؤقت':'▶ متابعة'}}
 function render(){
- clearInterval(tick);
+ clearInterval(tick);sleep();
  const [page,id]=location.hash.slice(1).split('/');
  if(page==='s'&&get(id))intro(get(id));
+ else if(page==='zodiac'){
+  const z=SIGNS.find(x=>x[0]===id);
+  if(z){const text=(window.ZODIAC||{})[z[0]];app.innerHTML=`<div class="pad"><a href="#zodiac">‹ الأبراج</a>${sym(z[2],'big')}<h2 class="t" style="text-align:center">برج ${z[1]}</h2><p class="about">${text?safe(text):'الشرح يضاف قريباً.'}</p></div>`}
+  else app.innerHTML=`<div class="pad"><a href="#">‹ جلساتي</a></div><h2>الأبراج</h2><div class="signs">${SIGNS.map(x=>`<a class="sign" href="#zodiac/${x[0]}">${sym(x[2])}${x[1]}</a>`).join('')}</div>`}
  else if(page==='discover')app.innerHTML='<h2>اكتشف</h2>'+sessions.map(row).join('');
  else if(page==='progress')app.innerHTML=`<h2>التقدم</h2><p class="pad">الجلسات المكتملة: ${done.length}</p>`;
  else if(page==='settings')app.innerHTML='<h2>الإعدادات</h2><p class="pad">غيّر الوضع من الزر الذهبي بالأعلى.</p>';
  else{
-  app.innerHTML=`<h2>تحدي</h2><div class="row">${challenges.map(c=>`<article class="hero"><span class="badge">${c.badge}</span>${art(c.id==='balance'?'chakra.jpg':'root.jpg')}<h3>${c.title}</h3><div class="stats">${c.stats.map((t,i)=>`<div><span class="cube">${['◷','▮','◎','✓'][i]}</span><span><b>${t.value}</b><small>${t.label}</small></span></div>`).join('')}</div><a class="btn" href="#s/${c.plan[0]}">بدء اليوم 1 ←</a></article>`).join('')}</div>
+  app.innerHTML=`<h2>تحدي</h2><div class="row">${challenges.map(c=>`<article class="hero"><span class="badge">${c.badge}</span>${art(c.id==='balance'?'chakra.jpg':'root.jpg')}<h3>${c.title}</h3><div class="stats">${c.stats.map((t,i)=>`<div><span class="cube">${['◷','▮','◎','✓'][i]}</span><span><b>${t.icon==='time'?daily(c):t.value}</b><small>${t.label}</small></span></div>`).join('')}</div><a class="btn" href="#s/${c.plan[0]}">بدء اليوم 1 ←</a></article>`).join('')}</div>
+  <a class="zbanner" href="#zodiac"><span><b>الأبراج</b><small>اختر برجك</small></span><span aria-hidden="true">♈\uFE0E</span></a>
   <h2>التركيز على الطاقة</h2><div class="row">${categories.map(c=>`<button class="chip ${c.id===cat?'on':''}" data-c="${c.id}">${c.label}</button>`).join('')}</div>${sessions.filter(s=>s.category===cat).map(row).join('')}`;
   app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const y=scrollY;cat=b.dataset.c;render();scrollTo(0,y)})}
- const on=page==='s'?'':page||'';
+ const on=page==='s'||page==='zodiac'?'':page||'';
  document.getElementById('nav').innerHTML=[['','M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-4 3a3 3 0 1 0 0-6m8 6a3 3 0 1 0 0-6M12 11v10m0-3c-5 0-6-3-6-3m6 3c5 0 6-3 6-3','جلساتي'],['discover','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm4 5-2 6-6 2 2-6z','اكتشف'],['progress','M4 4v16h16M9 16v-4m4 4V7m4 9v-7','التقدم'],['settings','M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 7 0 0 1 16 0','الإعدادات']].map(([k,i,t])=>`<a class="${k===on?'on':''}" href="#${k}"><svg viewBox="0 0 24 24"><path d="${i}"/></svg>${t}</a>`).join('');
 }
 document.getElementById('logo').innerHTML=art('lotus.png');
-document.getElementById('mode').onclick=e=>{e.target.textContent=document.documentElement.classList.toggle('dark')?'نهاري':'ليلي'};
+const modeBtn=document.getElementById('mode');
+function theme(d){document.documentElement.classList.toggle('dark',d);modeBtn.textContent=d?'نهاري':'ليلي';document.querySelector('meta[name="theme-color"]').content=d?'#0e1615':'#F5F2EB'}
+try{theme(localStorage.getItem('dark')==='1')}catch(e){}
+modeBtn.onclick=()=>{const d=!document.documentElement.classList.contains('dark');theme(d);try{localStorage.setItem('dark',d?'1':'0')}catch(e){}};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
