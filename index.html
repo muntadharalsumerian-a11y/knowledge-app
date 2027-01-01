@@ -2,19 +2,27 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6e73">
 <title>معارف الثقافات</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:#eef2f3;--card:#fff;--ink:#14282f;--accent:#0f6e73}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1c22;--card:#172b33;--ink:#e6eeef;--accent:#5fc4c0}}
-body{margin:0 auto;max-width:640px;padding:16px;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,sans-serif}
-a.row,.item{display:block;background:var(--card);border-radius:12px;padding:14px;margin:10px 0;color:inherit;text-decoration:none}
-a.row{border-inline-start:6px solid var(--accent);font-size:1.2rem}
-a,button{color:var(--accent)}
-button{font:inherit;background:var(--card);border:2px solid var(--accent);border-radius:10px;padding:6px 14px}
-img,video,audio{width:100%;border-radius:8px}
+:root{color-scheme:light dark;--bg:#eef3f3;--card:#fff;--ink:#13272d;--soft:#55696f;--accent:#0f6e73}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a20;--card:#162a32;--ink:#e7eff0;--soft:#9db1b6;--accent:#63c7c2}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:16px 16px calc(32px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,sans-serif}
+h1{margin:8px 0;font-size:1.7rem}
+p{color:var(--soft);margin:4px 0 12px}
+a{color:var(--accent)}
+input{width:100%;font:inherit;padding:10px 16px;border:1px solid var(--accent);border-radius:24px;background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:var(--card);color:var(--ink);text-decoration:none;border-radius:18px;padding:16px;border-top:5px solid var(--accent)}
+.tile b{display:block;font-size:1.1rem}
+.tile small{color:var(--soft)}
+.item{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
+button{font:inherit;border:0;border-radius:24px;padding:8px 20px;background:var(--accent);color:var(--bg)}
+img,video,audio{display:block;width:100%;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -24,6 +32,8 @@ img,video,audio{width:100%;border-radius:8px}
 <script>
 const app = document.getElementById('app');
 const MEDIA = 'media-v1';
+const children = id => SECTIONS.filter(s => (s.parent || '') === id);
+const tiles = list => list.map(s => `<a class="tile" href="#${s.id}"><b>${s.title}</b><small>${s.text}</small></a>`).join('');
 
 async function localUrl(url) {
   try {
@@ -33,59 +43,61 @@ async function localUrl(url) {
   return url;
 }
 
+function home() {
+  app.innerHTML = `<h1>معارف الثقافات</h1><p>اختر ثقافة أو ابحث عن موضوع</p>
+    <input id="q" type="search" placeholder="ابحث…" aria-label="بحث"><div class="grid" id="list"></div>`;
+  const q = document.getElementById('q');
+  q.oninput = () => {
+    const word = q.value.trim();
+    const found = word ? SECTIONS.filter(s => (s.title + s.text).includes(word)) : children('');
+    document.getElementById('list').innerHTML = tiles(found) || '<p>ماكو نتائج</p>';
+  };
+  q.oninput();
+}
+
 async function render() {
+  scrollTo(0, 0);
   const s = SECTIONS.find(x => x.id === location.hash.slice(1));
-  if (!s) {
-    app.innerHTML = '<h1>معارف الثقافات</h1><input id="q" type="search" placeholder="ابحث عن قسم" aria-label="ابحث عن قسم" style="width:100%;box-sizing:border-box;font:inherit;padding:8px"><div id="list"></div>';
-    const q = document.getElementById('q');
-    q.oninput = () => document.getElementById('list').innerHTML = SECTIONS
-      .filter(x => (x.title + x.text).includes(q.value.trim()))
-      .map(x => `<a class="row" href="#${x.id}">${x.title}</a>`).join('') || '<p>ماكو نتائج</p>';
-    q.oninput();
-    return;
-  }
-  app.innerHTML = `<a href="#">رجوع للأقسام</a><h1>${s.title}</h1><p>${s.text}</p>
-    <button id="dl">نزّل القسم</button> <span id="msg" role="status"></span>`;
-  for (const item of s.items) {
+  if (!s) return home();
+  const items = s.items || [];
+  app.innerHTML = `<a href="#${s.parent || ''}">→ رجوع</a><h1>${s.title}</h1><p>${s.text}</p>
+    <div class="grid">${tiles(children(s.id))}</div>` +
+    (items.some(i => i.url) ? '<button id="dl">نزّل القسم</button> <span id="msg" role="status"></span>' : '');
+  const button = document.getElementById('dl');
+  if (button) button.onclick = async () => {
+    const msg = document.getElementById('msg');
+    msg.textContent = 'جاري التنزيل…';
+    try {
+      await (await caches.open(MEDIA)).addAll(items.map(i => i.url).filter(Boolean));
+      msg.textContent = 'تم التنزيل';
+    } catch (e) { msg.textContent = 'فشل التنزيل، تأكد من الإنترنت'; }
+  };
+  for (const item of items) {
     const box = document.createElement('div');
     box.className = 'item';
-    box.innerHTML = `<strong>${item.title}</strong>`;
+    box.innerHTML = `<b>${item.title}</b>`;
     app.append(box);
-    if (!item.url) { box.append(' (لم يُضف الملف بعد)'); continue; }
-    const el = document.createElement(item.type);   // img | video | audio
-    if (item.type !== 'img') el.controls = true;
+    if (!item.url) { box.insertAdjacentHTML('beforeend', '<p>الملف قريباً</p>'); continue; }
+    const el = document.createElement(item.type);
+    if (item.type === 'img') el.alt = item.title; else el.controls = true;
     if (item.type === 'audio') el.loop = true;
-    el.alt = item.title;
     box.append(el);
     el.src = await localUrl(item.url);
   }
-  document.getElementById('dl').onclick = async () => {
-    const msg = document.getElementById('msg');
-    const urls = s.items.map(i => i.url).filter(Boolean);
-    if (!urls.length) { msg.textContent = 'لا توجد ملفات للتنزيل'; return; }
-    msg.textContent = 'جاري التنزيل…';
-    try {
-      await (await caches.open(MEDIA)).addAll(urls);
-      msg.textContent = 'تم التنزيل';
-    } catch (e) {
-      msg.textContent = 'فشل التنزيل، تأكد من الإنترنت ورابط الملف';
-    }
-  };
 }
 
 async function loadRemote() {
   if (!CONFIG.url) return;
   try {
-    const r = await fetch(CONFIG.url + '/rest/v1/sections?select=id,title,text,items(type,title,url)&order=sort&items.order=id',
+    const r = await fetch(CONFIG.url + '/rest/v1/sections?select=*,items(type,title,url)&order=sort&items.order=id',
       { headers: { apikey: CONFIG.key } });
-    if (!r.ok) throw new Error(r.status);
-    const rows = await r.json();
+    const rows = r.ok ? await r.json() : [];
     if (rows.length) {
       SECTIONS = rows;
       localStorage.setItem('sections', JSON.stringify(rows));
       render();
     }
-  } catch (e) { console.warn('تعذر جلب البيانات', e); }
+  } catch (e) { console.warn(e); }
 }
 
 try { SECTIONS = JSON.parse(localStorage.getItem('sections')) || SECTIONS; } catch (e) {}
