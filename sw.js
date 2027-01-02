@@ -1,5 +1,5 @@
-const APP = 'app-v2';
-const FILES = ['./', 'index.html', 'data.js', 'manifest.json', 'config.js', 'icon-192.png', 'icon-512.png'];
+const APP = 'app-v3';
+const FILES = ['./', 'index.html', 'data.js', 'birth-chart.js', 'birth-chart.html', 'manifest.json', 'config.js', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e =>
   e.waitUntil(caches.open(APP).then(c => c.addAll(FILES))));
 // الإنترنت أولاً حتى توصل التحديثات، والنسخة المحفوظة إذا انقطع
