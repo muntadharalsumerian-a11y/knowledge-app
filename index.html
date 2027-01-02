@@ -68,6 +68,11 @@ body.sky main{color:#f5f2eb;--card:#ffffff14;--line:#ffffff2e}
 .sym{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--hero);color:var(--soft);font-size:1.9rem}
 .sym.big{width:130px;height:130px;font-size:4.2rem;margin:16px auto}
 .about{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.chartbar{padding:12px 16px 0}
+.chartbar .go{display:flex;justify-content:center;align-items:center;box-sizing:border-box;width:100%;min-height:72px;margin:0;font-size:1.35rem;font-weight:800;border:1px solid #e3c57e88;border-radius:24px}
+.signs{gap:8px 16px;padding-top:0}
+.signs .sign,.signs .sign:nth-child(n){margin:0;animation:none!important;translate:none;transform:none;width:clamp(72px,calc((100dvh - 420px) / 4),120px);gap:2px;font-size:.95rem}
+.signs .sign .sym{width:46%;height:auto;aspect-ratio:1;justify-self:center;display:grid;place-items:center;font-size:clamp(22px,3.4dvh,32px);line-height:1}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <header><div>جلسات الطاقة</div><span id="logo"></span><button class="gold" id="mode">ليلي</button></header>
@@ -86,7 +91,7 @@ const mins=s=>s.exercises.length*DUR/60;
 const row=s=>`<a class="line" href="#s/${s.id}">${art(s.category+'.jpg')}<span><b>${s.title}</b><small>${mins(s)} دقيقة • ${s.exercises.length} تمارين</small><i>${'≋'.repeat(s.level)}<s>${'≋'.repeat(3-s.level)}</s></i></span></a>`;
 const SIGNS=[['aries','الحمل','♈'],['taurus','الثور','♉'],['gemini','الجوزاء','♊'],['cancer','السرطان','♋'],['leo','الأسد','♌'],['virgo','العذراء','♍'],['libra','الميزان','♎'],['scorpio','العقرب','♏'],['sagittarius','القوس','♐'],['capricorn','الجدي','♑'],['aquarius','الدلو','♒'],['pisces','الحوت','♓']];
 const sym=(x,c='')=>`<span class="sym ${c}" aria-hidden="true">${x}\uFE0E</span>`;
-const cosmos=`<article class="hero"><span class="badge">الأبراج</span>${art('cosmos.jpg').replace('art','art fig')}<h3>إشارات الكون</h3><div class="stats">${[['✦','12 برجاً','العدد'],['◎','الأبراج','المجال'],['＋','شروحات جديدة','قريباً'],['✓','بدون أدوات','الأدوات']].map(([i,v,l])=>`<div><span class="cube">${i}</span><span><b>${v}</b><small>${l}</small></span></div>`).join('')}</div>${BirthChart.link('btn','خريطتي الفلكية ←')}<a class="btn" style="margin-top:10px" href="#zodiac">استكشف الإشارات ←</a></article>`;
+const cosmos=`<article class="hero"><span class="badge">الأبراج</span>${art('cosmos.jpg').replace('art','art fig')}<h3>إشارات الكون</h3><div class="stats">${[['✦','12 برجاً','العدد'],['◎','الأبراج','المجال'],['＋','شروحات جديدة','قريباً'],['✓','بدون أدوات','الأدوات']].map(([i,v,l])=>`<div><span class="cube">${i}</span><span><b>${v}</b><small>${l}</small></span></div>`).join('')}</div><a class="btn" href="#zodiac">استكشف الإشارات ←</a></article>`;
 const safe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const daily=c=>{const m=c.plan.map(id=>mins(get(id))),a=Math.min(...m),b=Math.max(...m);return (a===b?a:a+' - '+b)+' دقائق'};
 let cat='breath',done=[];
@@ -131,7 +136,7 @@ function render(){
  else if(page==='zodiac'){
   const z=SIGNS.find(x=>x[0]===id);
   if(z){const text=(window.ZODIAC||{})[z[0]];app.innerHTML=`<div class="pad"><a href="#zodiac">‹ إشارات الكون</a>${sym(z[2],'big')}<h2 class="t" style="text-align:center">برج ${z[1]}</h2><p class="about">${text?safe(text):'الشرح يضاف قريباً.'}</p></div>`}
-  else app.innerHTML=`<div class="pad"><a href="#">‹ جلساتي</a></div><h2>إشارات الكون</h2><div class="pad">${BirthChart.link('go','خريطتي الفلكية ←')}</div><p class="pad">اختر برجك</p><div class="signs">${SIGNS.map(x=>`<a class="sign" href="#zodiac/${x[0]}">${sym(x[2])}${x[1]}</a>`).join('')}</div>`}
+  else app.innerHTML=`<div class="pad"><a href="#">‹ جلساتي</a></div><h2>إشارات الكون</h2><div class="chartbar">${BirthChart.link('go','✦ خريطتي الفلكية ←')}</div><p class="pad">اختر برجك</p><div class="signs">${SIGNS.map(x=>`<a class="sign" href="#zodiac/${x[0]}">${sym(x[2])}${x[1]}</a>`).join('')}</div>`}
  else if(page==='discover')app.innerHTML='<h2>اكتشف</h2>'+sessions.map(row).join('');
  else if(page==='progress')app.innerHTML=`<h2>التقدم</h2><p class="pad">الجلسات المكتملة: ${done.length}</p>`;
  else if(page==='settings')app.innerHTML='<h2>الإعدادات</h2><p class="pad">غيّر الوضع من الزر الذهبي بالأعلى.</p>';
