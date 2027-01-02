@@ -71,8 +71,13 @@ body.sky main{color:#f5f2eb;--card:#ffffff14;--line:#ffffff2e}
 .chartbar{padding:12px 16px 0}
 .chartbar .go{display:flex;justify-content:center;align-items:center;box-sizing:border-box;width:100%;min-height:72px;margin:0;font-size:1.35rem;font-weight:800;border:1px solid #e3c57e88;border-radius:24px}
 .signs{gap:8px 16px;padding-top:0}
-.signs .sign,.signs .sign:nth-child(n){margin:0;animation:none!important;translate:none;transform:none;width:clamp(72px,calc((100dvh - 420px) / 4),120px);gap:2px;font-size:.95rem}
+.signs .sign,.signs .sign:nth-child(n){margin:0;animation:bob 4s ease-in-out infinite alternate;width:clamp(72px,calc((100dvh - 420px) / 4),120px);gap:2px;font-size:.95rem}
 .signs .sign .sym{width:46%;height:auto;aspect-ratio:1;justify-self:center;display:grid;place-items:center;font-size:clamp(22px,3.4dvh,32px);line-height:1}
+@keyframes bob{from{translate:0 -3px}to{translate:0 4px}}
+.signs .sign:nth-child(3n+2){animation-delay:-1.4s}
+.signs .sign:nth-child(3n){animation-delay:-2.7s}
+@media(prefers-reduced-motion:reduce){.signs .sign,.signs .sign:nth-child(n){animation:none}}
+html:has(body.sky){overscroll-behavior-y:none;background:#0a2029}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <header><div>جلسات الطاقة</div><span id="logo"></span><button class="gold" id="mode">ليلي</button></header>
@@ -121,7 +126,9 @@ function play(s,i){
  $('pause').onclick=()=>{if(on){left=end-Date.now();clearInterval(tick)}else{end=Date.now()+left;tick=setInterval(step,250)}on=!on;$('pause').textContent=on?'❚❚ إيقاف مؤقت':'▶ متابعة'}}
 const sky=document.getElementById('sky');let stars=[],raf;
 const still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function draw(t=0){const g=sky.getContext('2d'),w=sky.width=innerWidth,h=sky.height=innerHeight;
+function draw(t=0){const g=sky.getContext('2d'),w=innerWidth;let h=sky.height;
+ if(sky.width!==w||h<innerHeight){sky.width=w;h=sky.height=Math.max(innerHeight,screen.height);sky.style.height=h+'px'}else g.clearRect(0,0,w,h);
+
  for(const a of stars){const y=(((a.y*h-scrollY*a.d-(still?0:t*a.d*.004))%h)+h)%h;g.globalAlpha=still?.8:.55+.45*Math.sin(t*.0015+a.p);g.fillStyle=a.c;g.beginPath();g.arc(a.x*w,y,a.r,0,7);g.fill()}}
 function night(on){cancelAnimationFrame(raf);document.body.classList.toggle('sky',on);if(!on)return;
  if(!stars.length)stars=Array.from({length:150},(_,i)=>({x:Math.random(),y:Math.random(),d:[.15,.35,.7][i%3],r:[.7,1.2,1.9][i%3],p:Math.random()*7,c:i%5?'#ffffff':'#ffe3a1'}));
